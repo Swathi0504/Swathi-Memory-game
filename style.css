@@ -1,0 +1,198 @@
+* {
+   margin:0;
+   padding: 0;
+   box-sizing:border-box; 
+}
+body {
+    background-color: #884667;
+    padding: 20px;
+    min-height: 100vh;
+}
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+.header {
+    text-align:center;
+    background:white;
+    border-radius: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 0 hsl(336, 75%, 33%);
+    border: 5px solid white;
+}
+h1 {
+   color:#af6745; 
+   font-size: 2.5em;
+   margin-bottom: 20px;
+}
+.stats {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: #e2577e;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 5px #7a0828;
+    border: 2px solid white;
+}
+.stat-lablel {
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+.stat-value {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    margin-bottom: 10px;
+}
+.card {
+    background: transparent;
+    aspect-ratio: 1;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+.card:hover {
+    transform: scale(1.08);
+}
+.card.flipped {
+    transform: rotateY(180deg);
+}
+.card.flipped:hover {
+    transform: rotateY(180deg) scale(1.08);
+}
+.card.matched {
+    pointer-events: none;
+}
+.card-front, .card-back {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card-front img {
+    width:100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.card-front {
+    background-color: white;
+    box-shadow: 0 6px 0 #a90735;
+    border: 5px solid #98d8c8;
+}
+.card-back {
+    background-color: white;
+    transform: rotateY(180deg);
+    overflow: hidden;
+    box-shadow: 0 6px 0 #a90735;
+    border: 5px solid #98d8c8;
+}
+.card-back img {
+    width:100%;
+    height: 100%;
+    object-fit: cover;
+}
+.controls {
+    text-align: center;
+}
+.btn {
+    background: #d46974;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 35px;
+    border-radius: 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #672c32;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 9px 0 #462024;  
+}
+
+.btn:active {
+     transform: translateY(2px); 
+    box-shadow: 0 3px 0 #462024;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+.modal.show {
+    display: flex;
+}
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 0 #e771c8;
+    border: 6px solid #4d7d89;
+    color: #af6745;
+    animation: bounce 0.5s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50%
+    {
+       transform: scale(1.1);
+    }
+}
+.modal-content h2 {
+    color: #e771c8;
+    font-size: 2.8em;
+    margin-bottom: 20px;
+}
+@media (max-width: 480px) {
+    .game-board {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+}
+@media (max-width: 768px) {
+    .game-board {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 1.6em;
+    }
+    .card-front {
+        font-size: 2.5em;
+    }
+}
